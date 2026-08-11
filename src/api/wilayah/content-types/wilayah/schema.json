@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wilayah",
+  "info": {
+    "singularName": "wilayah",
+    "pluralName": "wilayahs",
+    "displayName": "Wilayah",
+    "description": "Referensi hierarki wilayah administratif: provinsi > kabupaten > kecamatan > kelurahan"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nama": {
+      "type": "string",
+      "required": true
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": ["provinsi", "kabupaten_kota", "kecamatan", "kelurahan_desa"],
+      "required": true
+    },
+    "kode_wilayah": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "wilayah_induk": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::wilayah.wilayah",
+      "inversedBy": "wilayah_anak"
+    },
+    "wilayah_anak": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::wilayah.wilayah",
+      "mappedBy": "wilayah_induk"
+    },
+    "penerima": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::penerima.penerima",
+      "mappedBy": "wilayah"
+    }
+  }
+}

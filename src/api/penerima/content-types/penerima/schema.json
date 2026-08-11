@@ -1,0 +1,108 @@
+{
+  "kind": "collectionType",
+  "collectionName": "penerima",
+  "info": {
+    "singularName": "penerima",
+    "pluralName": "penerimas",
+    "displayName": "Penerima Bantuan",
+    "description": "Data inti penerima bantuan sosial"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "nama_lengkap": {
+      "type": "string",
+      "required": true
+    },
+    "nik": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "private": true,
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "no_kk": {
+      "type": "string",
+      "required": true,
+      "private": true,
+      "minLength": 16,
+      "maxLength": 16
+    },
+    "tanggal_lahir": {
+      "type": "date",
+      "required": true
+    },
+    "jenis_kelamin": {
+      "type": "enumeration",
+      "enum": [
+        "laki_laki",
+        "perempuan"
+      ],
+      "required": true
+    },
+    "alamat": {
+      "type": "text",
+      "required": true
+    },
+    "wilayah": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::wilayah.wilayah",
+      "inversedBy": "penerima",
+      "required": true
+    },
+    "no_telepon": {
+      "type": "string",
+      "private": true
+    },
+    "no_rekening": {
+      "type": "string",
+      "private": true
+    },
+    "status_ekonomi": {
+      "type": "enumeration",
+      "enum": [
+        "miskin",
+        "hampir_miskin",
+        "rentan_miskin",
+        "lainnya"
+      ],
+      "required": true
+    },
+    "dokumen_pendukung": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ],
+      "private": true
+    },
+    "status_verifikasi": {
+      "type": "enumeration",
+      "enum": [
+        "draf",
+        "diajukan",
+        "diverifikasi_rt_rw",
+        "diverifikasi_kelurahan",
+        "disetujui",
+        "ditolak"
+      ],
+      "default": "draf",
+      "required": true
+    },
+    "dibuat_oleh": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "pengajuan": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::pengajuan.pengajuan",
+      "mappedBy": "penerima"
+    }
+  }
+}

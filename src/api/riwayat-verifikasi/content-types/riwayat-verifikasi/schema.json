@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "riwayat_verifikasi",
+  "info": {
+    "singularName": "riwayat-verifikasi",
+    "pluralName": "riwayat-verifikasis",
+    "displayName": "Riwayat Verifikasi",
+    "description": "Jejak audit verifikasi berjenjang (RT/RW/kelurahan/kecamatan/dinas) untuk setiap pengajuan"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ringkasan": {
+      "type": "string"
+    },
+    "pengajuan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::pengajuan.pengajuan",
+      "inversedBy": "ringkasan"
+    },
+    "level_verifikasi": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "rt",
+        "rw",
+        "kelurahan",
+        "kecamatan",
+        "dinas"
+      ]
+    },
+    "verifikator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "hasil": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "setuju",
+        "tolak",
+        "revisi"
+      ]
+    },
+    "catatan": {
+      "type": "text"
+    },
+    "waktu": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

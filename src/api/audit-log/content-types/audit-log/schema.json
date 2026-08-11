@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audit_log",
+  "info": {
+    "singularName": "audit-log",
+    "pluralName": "audit-logs",
+    "displayName": "Log Audit",
+    "description": "Log otomatis (via lifecycle hooks) untuk semua aksi create/update/delete/view pada data sensitif"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "content-manager": {
+      "visible": true
+    },
+    "content-type-builder": {
+      "visible": false
+    }
+  },
+  "attributes": {
+    "pengguna": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "aksi": {
+      "type": "enumeration",
+      "enum": ["buat", "ubah", "hapus", "lihat_data_sensitif"],
+      "required": true
+    },
+    "entitas": {
+      "type": "string",
+      "required": true,
+      "description": "Nama content-type, misal: api::penerima.penerima"
+    },
+    "id_entitas": {
+      "type": "string",
+      "required": true
+    },
+    "data_lama": {
+      "type": "json"
+    },
+    "data_baru": {
+      "type": "json"
+    },
+    "alamat_ip": {
+      "type": "string"
+    }
+  }
+}

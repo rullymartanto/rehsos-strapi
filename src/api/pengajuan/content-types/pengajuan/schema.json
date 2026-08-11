@@ -1,0 +1,71 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pengajuan",
+  "info": {
+    "singularName": "pengajuan",
+    "pluralName": "pengajuans",
+    "displayName": "Pengajuan Bantuan",
+    "description": "Junction table: satu pengajuan bantuan dari satu penerima untuk satu program"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nomor_referensi": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "penerima": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::penerima.penerima",
+      "required": true,
+      "inversedBy": "pengajuan"
+    },
+    "program_bantuan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::program-bantuan.program-bantuan",
+      "required": true,
+      "inversedBy": "pengajuan"
+    },
+    "status_pengajuan": {
+      "type": "enumeration",
+      "required": true,
+      "default": "diajukan",
+      "enum": [
+        "diajukan",
+        "ditinjau",
+        "disetujui",
+        "ditolak",
+        "disalurkan"
+      ]
+    },
+    "tanggal_pengajuan": {
+      "type": "date",
+      "required": true
+    },
+    "tanggal_disetujui": {
+      "type": "date"
+    },
+    "tanggal_disalurkan": {
+      "type": "date"
+    },
+    "catatan_verifikator": {
+      "type": "text"
+    },
+    "verifikator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "ringkasan": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::riwayat-verifikasi.riwayat-verifikasi",
+      "mappedBy": "pengajuan"
+    }
+  }
+}

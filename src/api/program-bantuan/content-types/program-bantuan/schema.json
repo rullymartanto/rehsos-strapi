@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "program_bantuan",
+  "info": {
+    "singularName": "program-bantuan",
+    "pluralName": "program-bantuans",
+    "displayName": "Program Bantuan",
+    "description": "Definisi program bantuan sosial yang tersedia"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "nama_program": {
+      "type": "string",
+      "required": true
+    },
+    "jenis": {
+      "type": "enumeration",
+      "enum": [
+        "tunai",
+        "sembako",
+        "pendidikan",
+        "kesehatan",
+        "lainnya"
+      ],
+      "required": true
+    },
+    "nominal": {
+      "type": "decimal"
+    },
+    "bentuk_bantuan": {
+      "type": "string"
+    },
+    "periode_mulai": {
+      "type": "date",
+      "required": true
+    },
+    "periode_selesai": {
+      "type": "date",
+      "required": true
+    },
+    "kuota": {
+      "type": "integer",
+      "required": true
+    },
+    "wilayah_target": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::wilayah.wilayah"
+    },
+    "pengajuan": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::pengajuan.pengajuan",
+      "mappedBy": "program_bantuan"
+    }
+  }
+}
